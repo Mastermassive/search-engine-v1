@@ -4,7 +4,7 @@ This document records design decisions, implementation progress, challenges, and
 
 ---
 
-### Day 1
+### Week 1
 
 - basic setup and planning
 - Created project structure
