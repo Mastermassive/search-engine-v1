@@ -15,5 +15,6 @@ This document records design decisions, implementation progress, challenges, and
 - Created a normalise function to standardize terms before indexing
 - Implemented lowercasing and basic text normalization
 - added a stop words map to filter common words while indexing
+- refactored indexing logic into a BuildIndex() function
 
 ## Design Decisions

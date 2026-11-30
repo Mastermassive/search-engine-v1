@@ -16,28 +16,7 @@ func main() {
 
 	fmt.Println(documents)
 
-	var stopWords = map[string]bool{
-		"the": true,
-		"is":  true,
-		"a":   true,
-		"an":  true,
-		"of":  true,
-	}
-
-	index := make(map[string][]int)
-
-	for docID, doc := range documents {
-
-		words := strings.Fields(doc)
-
-		for _, word := range words {
-			if stopWords[word] {
-				continue
-			}
-			word = Normalise(word)
-			index[word] = append(index[word], docID)
-		}
-	}
+	index := BuildIndex(documents)
 
 	for word, docs := range index {
 		fmt.Println(word, " ", docs)
@@ -60,4 +39,29 @@ func Normalise(word string) string {
 	word = strings.ToLower(word)
 	word = strings.Trim(word, ".,!?")
 	return word
+}
+
+func BuildIndex(documents []string) map[string][]int {
+	var stopWords = map[string]bool{
+		"the": true,
+		"is":  true,
+		"a":   true,
+		"an":  true,
+		"of":  true,
+	}
+
+	index := make(map[string][]int)
+	for docID, doc := range documents {
+
+		words := strings.Fields(doc)
+
+		for _, word := range words {
+			if stopWords[word] {
+				continue
+			}
+			word = Normalise(word)
+			index[word] = append(index[word], docID)
+		}
+	}
+	return index
 }
