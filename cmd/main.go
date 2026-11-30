@@ -8,12 +8,21 @@ import (
 func main() {
 
 	documents := []string{
-		"go is fast",
+		"Go is fast",
 		"jo is simple",
 		"go power rangers",
+		"Go! now?",
 	}
 
 	fmt.Println(documents)
+
+	var stopWords = map[string]bool{
+		"the": true,
+		"is":  true,
+		"a":   true,
+		"an":  true,
+		"of":  true,
+	}
 
 	index := make(map[string][]int)
 
@@ -22,6 +31,10 @@ func main() {
 		words := strings.Fields(doc)
 
 		for _, word := range words {
+			if stopWords[word] {
+				continue
+			}
+			word = Normalise(word)
 			index[word] = append(index[word], docID)
 		}
 	}
@@ -41,4 +54,10 @@ func main() {
 
 func Search(term string, index map[string][]int) []int {
 	return index[term]
+}
+
+func Normalise(word string) string {
+	word = strings.ToLower(word)
+	word = strings.Trim(word, ".,!?")
+	return word
 }
