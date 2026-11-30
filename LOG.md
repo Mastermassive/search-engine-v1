@@ -12,5 +12,8 @@ This document records design decisions, implementation progress, challenges, and
 - Built an inverted index
 - Implemented term to document postings list
 - Created a basic keyword search function
+- Created a normalise function to standardize terms before indexing
+- Implemented lowercasing and basic text normalization
+- added a stop words map to filter common words while indexing
 
 ## Design Decisions
