@@ -9,7 +9,7 @@ func main() {
 
 	documents := []string{
 		"Go is fast",
-		"jo is simple",
+		"jo is simple, he go fast",
 		"go power rangers",
 		"Go! now?",
 	}
@@ -22,13 +22,38 @@ func main() {
 		fmt.Println(word, " ", docs)
 	}
 
-	fmt.Println("search:", Search("go", index))
+	var query = "go"
+	query = Normalise(query)
 
-	results := Search("go", index)
+	fmt.Println("search:", Search(query, index))
+	results := Search(query, index)
 
 	for _, docID := range results {
 		fmt.Println(documents[docID])
 	}
+
+	var queryAnd = "go fast"
+
+	fmt.Println("search and:", SearchAnd(queryAnd, index))
+
+}
+
+func SearchAnd(term string, index map[string][]int) []int {
+	var terms = strings.Fields(term)
+	for idx, query := range terms {
+		terms[idx] = Normalise(query)
+	}
+	var intersects []int
+
+	for _, docId := range index[terms[0]] {
+		for _, docId2 := range index[terms[1]] {
+			if docId == docId2 {
+				intersects = append(intersects, docId)
+			}
+		}
+	}
+
+	return intersects
 }
 
 func Search(term string, index map[string][]int) []int {
