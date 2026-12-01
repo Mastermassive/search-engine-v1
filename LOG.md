@@ -16,5 +16,9 @@ This document records design decisions, implementation progress, challenges, and
 - Implemented lowercasing and basic text normalization
 - added a stop words map to filter common words while indexing
 - refactored indexing logic into a BuildIndex() function
+- Implemented query normalization
+- Added support for multi-word queries
+- Created an Intersect function for boolean AND queries
+- Implemented Boolean AND search using postings list intersections
 
 ## Design Decisions
