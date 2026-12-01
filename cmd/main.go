@@ -54,11 +54,19 @@ func SearchAnd(term string, index map[string][]int) []int {
 
 func intersect(a, b []int) []int {
 	var intersects []int
-	for _, docId := range a {
-		for _, docId2 := range b {
-			if docId == docId2 {
-				intersects = append(intersects, docId)
-			}
+	i := 0
+	j := 0
+	for i < len(a) && j < len(b) {
+		if a[i] < b[j] {
+			i++
+		}
+		if a[i] > b[j] {
+			j++
+		}
+		if a[i] == b[j] {
+			intersects = append(intersects, a[i])
+			i++
+			j++
 		}
 	}
 	return intersects

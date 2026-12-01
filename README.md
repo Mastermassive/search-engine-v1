@@ -9,9 +9,9 @@ This project aims to implement the core components of a modern search engine wit
 Planned features:
 
 - [x] Project setup
-- [ ] Tokenization
-- [ ] Inverted Index
-- [ ] Multi-word Queries
+- [x] Tokenization
+- [x] Inverted Index
+- [x] Multi-word Queries
 - [ ] TF-IDF Ranking
 - [ ] BM25 Ranking
 - [ ] Trie-based Autocomplete
