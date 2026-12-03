@@ -20,5 +20,6 @@ This document records design decisions, implementation progress, challenges, and
 - Added support for multi-word queries
 - Created an Intersect function for boolean AND queries
 - Implemented Boolean AND search using postings list intersections
+- created tests for normalise, intersect and build index function
 
 ## Design Decisions
