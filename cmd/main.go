@@ -46,13 +46,13 @@ func SearchAnd(term string, index map[string][]int) []int {
 
 	var intersects = index[terms[0]]
 	for i := 1; i < len(terms); i++ {
-		intersects = intersect(intersects, index[terms[i]])
+		intersects = Intersect(intersects, index[terms[i]])
 	}
 
 	return intersects
 }
 
-func intersect(a, b []int) []int {
+func Intersect(a, b []int) []int {
 	var intersects []int
 	i := 0
 	j := 0
