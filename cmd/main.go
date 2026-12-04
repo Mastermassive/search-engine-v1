@@ -59,9 +59,11 @@ func Intersect(a, b []int) []int {
 	for i < len(a) && j < len(b) {
 		if a[i] < b[j] {
 			i++
+			continue
 		}
 		if a[i] > b[j] {
 			j++
+			continue
 		}
 		if a[i] == b[j] {
 			intersects = append(intersects, a[i])

@@ -15,7 +15,7 @@ func TestNormalise(t *testing.T) {
 }
 
 func TestIntersect(t *testing.T) {
-	a := []int{1, 2, 3}
+	a := []int{1, 2, 3, 3}
 	b := []int{2, 3, 4}
 	got := Intersect(a, b)
 	want := []int{2, 3}
