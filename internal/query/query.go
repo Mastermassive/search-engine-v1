@@ -25,23 +25,24 @@ func Search(term string, index map[string][]int) []int {
 }
 
 func Intersect(a, b []int) []int {
-	var intersects []int
-	i := 0
-	j := 0
+	if len(a) == 0 || len(b) == 0 {
+		return nil
+	}
+
+	var result []int
+	i, j := 0, 0
+
 	for i < len(a) && j < len(b) {
-		if a[i] < b[j] {
+		switch {
+		case a[i] < b[j]:
 			i++
-			continue
-		}
-		if a[i] > b[j] {
+		case a[i] > b[j]:
 			j++
-			continue
-		}
-		if a[i] == b[j] {
-			intersects = append(intersects, a[i])
+		default:
+			result = append(result, a[i])
 			i++
 			j++
 		}
 	}
-	return intersects
+	return result
 }
