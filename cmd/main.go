@@ -4,17 +4,16 @@ import (
 	"fmt"
 
 	buildindex "search-engine/internal/index"
+	loader "search-engine/internal/loader"
 	search "search-engine/internal/query"
 	tokenizer "search-engine/internal/tokenizer"
 )
 
 func main() {
 
-	documents := []string{
-		"Go is fast",
-		"go is simple, he go fast",
-		"go power rangers simple fast",
-		"Go! now?",
+	documents, err := loader.LoadDocuments("data")
+	if err != nil {
+		panic(err)
 	}
 
 	fmt.Println(documents)

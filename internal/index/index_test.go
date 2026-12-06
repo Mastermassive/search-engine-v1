@@ -2,14 +2,24 @@ package index
 
 import (
 	"fmt"
+	"search-engine/internal/loader"
 	"testing"
 )
 
 func TestBuildIndex(t *testing.T) {
-	docs := []string{
-		"I am go",
-		"a lion go",
-		"do lion",
+	docs := []loader.Document{
+		{
+			ID:      0,
+			Content: "I am go",
+		},
+		{
+			ID:      1,
+			Content: "a lion go",
+		},
+		{
+			ID:      2,
+			Content: "do lion",
+		},
 	}
 	got := BuildIndex(docs)
 	want := map[string][]int{
