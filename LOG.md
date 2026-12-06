@@ -25,6 +25,7 @@ This document records design decisions, implementation progress, challenges, and
 - reorganised project structure into logical components and files
 
 ### Week 2
-
+- Added support for loading documents from files
+- Created a Document structure for indexed files
 
 ## Design Decisions
