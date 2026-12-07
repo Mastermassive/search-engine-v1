@@ -36,6 +36,9 @@ func main() {
 
 	var queryAnd = "go fast simple"
 
-	fmt.Println("search and:", search.SearchAnd(queryAnd, index))
+	fmt.Println("search and: ", search.SearchAnd(queryAnd, index))
+	fmt.Println(search.Search("go", index))
+	fmt.Println(search.Search("now", index))
+	fmt.Println("search or: ", search.SearchOr("go now", index))
 
 }
