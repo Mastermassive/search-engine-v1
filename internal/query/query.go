@@ -8,13 +8,19 @@ import (
 
 func SearchAnd(term string, index map[string][]int) []int {
 	var terms = strings.Fields(term)
-	for idx, query := range terms {
-		terms[idx] = tokenizer.Normalise(query)
+	var finalTerms []string
+	for _, query := range terms {
+		if tokenizer.IsStopWord(query) {
+			continue
+		}
+		finalTerms = append(finalTerms, tokenizer.Normalise(query))
 	}
-
-	var intersects = index[terms[0]]
-	for i := 1; i < len(terms); i++ {
-		intersects = Intersect(intersects, index[terms[i]])
+	if len(finalTerms) == 0 {
+		return nil
+	}
+	var intersects = index[finalTerms[0]]
+	for i := 1; i < len(finalTerms); i++ {
+		intersects = Intersect(intersects, index[finalTerms[i]])
 	}
 
 	return intersects

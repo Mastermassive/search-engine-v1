@@ -8,13 +8,6 @@ import (
 )
 
 func BuildIndex(documents []loader.Document) map[string][]int {
-	var stopWords = map[string]bool{
-		"the": true,
-		"is":  true,
-		"a":   true,
-		"an":  true,
-		"of":  true,
-	}
 
 	index := make(map[string][]int)
 	for _, doc := range documents {
@@ -22,7 +15,7 @@ func BuildIndex(documents []loader.Document) map[string][]int {
 		words := strings.Fields(doc.Content)
 
 		for _, word := range words {
-			if stopWords[word] {
+			if tokenizer.IsStopWord(word) {
 				continue
 			}
 			word = tokenizer.Normalise(word)
