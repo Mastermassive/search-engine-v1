@@ -27,5 +27,8 @@ This document records design decisions, implementation progress, challenges, and
 ### Week 2
 - Added support for loading documents from files
 - Created a Document structure for indexed files
+- Added tests for Document Loader
+- Added a stop word filter function
+
 
 ## Design Decisions
