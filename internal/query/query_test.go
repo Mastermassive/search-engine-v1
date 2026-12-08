@@ -79,3 +79,18 @@ func TestSearchOr(t *testing.T) {
 		}
 	}
 }
+
+func TestIntersesctOr(t *testing.T) {
+	got := IntersectOr([]int{1, 2, 4}, []int{1, 3})
+	want := []int{1, 2, 3, 4}
+	if len(got) != len(want) {
+		t.Errorf("IntersectOr: Length mismatch %d(got), %d(want)", len(got), len(want))
+		return
+	}
+	for i := 0; i < len(got); i++ {
+		if got[i] != want[i] {
+			t.Errorf("Intersect: got %d, want %d", got[i], want[i])
+			return
+		}
+	}
+}

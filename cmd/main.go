@@ -24,7 +24,7 @@ func main() {
 		fmt.Println(word, " ", docs)
 	}
 
-	var query = "go"
+	var query = "Go!"
 	query = tokenizer.Normalise(query)
 
 	fmt.Println("search:", search.Search(query, index))
@@ -37,8 +37,8 @@ func main() {
 	var queryAnd = "go fast simple"
 
 	fmt.Println("search and: ", search.SearchAnd(queryAnd, index))
-	fmt.Println(search.Search("go", index))
-	fmt.Println(search.Search("now", index))
-	fmt.Println("search or: ", search.SearchOr("go now", index))
+
+	var queryOr = "Go now?"
+	fmt.Println("search or: ", search.SearchOr(queryOr, index))
 
 }
