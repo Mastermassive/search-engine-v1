@@ -29,6 +29,6 @@ This document records design decisions, implementation progress, challenges, and
 - Created a Document structure for indexed files
 - Added tests for Document Loader
 - Added a stop word filter function
-
+- Built boolean OR search functionality
 
 ## Design Decisions
